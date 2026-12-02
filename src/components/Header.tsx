@@ -4,7 +4,7 @@ type HeaderProps = {
 
 export function Header({ onSearch }: HeaderProps) {
   return (
-    <header className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
+    <header className="flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10">
       <div className="flex min-w-0 items-center gap-3">
         <AtomMark />
         <p className="truncate font-serif text-lg text-ink sm:text-xl">

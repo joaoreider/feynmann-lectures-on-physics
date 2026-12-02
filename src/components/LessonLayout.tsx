@@ -22,7 +22,7 @@ export function LessonLayout({ chapter, section }: LessonLayoutProps) {
   return (
     <div className="flex min-h-dvh flex-col bg-canvas text-ink lg:h-dvh">
       <Header onSearch={() => setSearchOpen(true)} />
-      <div className="grid flex-1 gap-3 px-3 pb-3 lg:min-h-0 lg:grid-cols-[272px_minmax(0,1fr)_336px] lg:overflow-hidden">
+      <div className="grid flex-1 gap-4 px-5 pb-5 sm:px-8 sm:pb-8 lg:min-h-0 lg:grid-cols-[272px_minmax(0,1fr)_336px] lg:overflow-hidden lg:px-10 lg:pb-10">
         <Sidebar />
         <main className="flex min-h-[70vh] flex-col rounded-2xl border border-line bg-paper px-5 py-6 sm:px-8 lg:min-h-0 lg:overflow-auto">
           <p className="text-xs font-semibold tracking-[0.16em] text-moss uppercase">
