@@ -1,24 +1,59 @@
+import { locales, type Locale } from '../i18n/messages.ts'
+import { useLocale } from '../i18n/useLocale.ts'
+
 type HeaderProps = {
   onSearch: () => void
 }
 
+const languageName: Record<Locale, 'portuguese' | 'english'> = {
+  pt: 'portuguese',
+  en: 'english',
+}
+
 export function Header({ onSearch }: HeaderProps) {
+  const { locale, setLocale, messages } = useLocale()
+
   return (
     <header className="flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10">
       <div className="flex min-w-0 items-center gap-3">
         <AtomMark />
-        <p className="truncate font-serif text-lg text-ink sm:text-xl">
-          Lições de Física do Feynman
-        </p>
+        <p className="truncate font-serif text-lg text-ink sm:text-xl">{messages.courseTitle}</p>
       </div>
-      <button
-        type="button"
-        onClick={onSearch}
-        className="inline-flex shrink-0 items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-sm text-ink shadow-sm hover:bg-paper-sunk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss"
-      >
-        <SearchIcon />
-        Buscar
-      </button>
+      <div className="flex shrink-0 items-center gap-2">
+        <div
+          role="group"
+          aria-label={messages.languageLabel}
+          className="inline-flex rounded-full border border-line bg-paper p-0.5 shadow-sm"
+        >
+          {locales.map((code) => {
+            const selected = locale === code
+            return (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={selected}
+                aria-label={messages[languageName[code]]}
+                onClick={() => setLocale(code)}
+                className={[
+                  'cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold tracking-wide',
+                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss',
+                  selected ? 'bg-moss-soft text-moss' : 'text-muted hover:text-ink',
+                ].join(' ')}
+              >
+                {code.toUpperCase()}
+              </button>
+            )
+          })}
+        </div>
+        <button
+          type="button"
+          onClick={onSearch}
+          className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-sm text-ink shadow-sm hover:bg-paper-sunk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss"
+        >
+          <SearchIcon />
+          {messages.search}
+        </button>
+      </div>
     </header>
   )
 }

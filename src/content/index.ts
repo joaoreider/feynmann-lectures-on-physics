@@ -39,7 +39,15 @@ export function searchSections(query: string): SectionMatch[] {
   for (const chapter of chapters) {
     for (const section of chapter.sections) {
       const haystack = normalize(
-        [section.number, section.title, chapter.title, ...section.summary].join(' '),
+        [
+          section.number,
+          section.title.pt,
+          section.title.en,
+          chapter.title.pt,
+          chapter.title.en,
+          ...section.summary.pt,
+          ...section.summary.en,
+        ].join(' '),
       )
       if (needle.length === 0 || haystack.includes(needle)) {
         matches.push({ chapter, section })

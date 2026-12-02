@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Chapter, Section } from '../content/types.ts'
+import { useLocale } from '../i18n/useLocale.ts'
 import { Header } from './Header.tsx'
 import { SearchDialog } from './SearchDialog.tsx'
 import { Sidebar } from './Sidebar.tsx'
@@ -13,11 +14,16 @@ type LessonLayoutProps = {
 
 export function LessonLayout({ chapter, section }: LessonLayoutProps) {
   const [searchOpen, setSearchOpen] = useState(false)
+  const { locale, messages } = useLocale()
+  const title = section.title[locale]
 
   useEffect(() => {
-    document.title = `${section.title} · Lições de Física do Feynman`
+    document.title = `${title} · ${messages.courseTitle}`
+  }, [title, messages.courseTitle])
+
+  useEffect(() => {
     window.scrollTo(0, 0)
-  }, [section.slug, section.title])
+  }, [section.slug])
 
   return (
     <div className="flex min-h-dvh flex-col bg-canvas text-ink lg:h-dvh">
@@ -26,10 +32,10 @@ export function LessonLayout({ chapter, section }: LessonLayoutProps) {
         <Sidebar />
         <main className="flex min-h-[70vh] flex-col rounded-2xl border border-line bg-paper px-5 py-6 sm:px-8 lg:min-h-0 lg:overflow-auto">
           <p className="text-xs font-semibold tracking-[0.16em] text-moss uppercase">
-            Seção {section.number}
+            {messages.section} {section.number}
           </p>
           <h1 className="mt-2 font-serif text-3xl tracking-tight text-balance text-ink sm:text-4xl">
-            {section.title}
+            {title}
           </h1>
           <div className="mt-6 flex min-h-80 flex-1">
             <Stage chapter={chapter} />

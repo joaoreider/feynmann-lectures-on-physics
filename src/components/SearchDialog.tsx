@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { searchSections, sectionPath } from '../content/index.ts'
+import { useLocale } from '../i18n/useLocale.ts'
 
 type SearchDialogProps = {
   onClose: () => void
@@ -11,6 +12,7 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const closedByCleanup = useRef(false)
   const navigate = useNavigate()
+  const { locale, messages } = useLocale()
   const titleId = useId()
   const inputId = useId()
   const [query, setQuery] = useState('')
@@ -79,7 +81,7 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
         }}
       >
         <label id={titleId} htmlFor={inputId} className="text-sm font-semibold text-ink">
-          Buscar nas seções
+          {messages.searchTitle}
         </label>
         <input
           ref={inputRef}
@@ -89,14 +91,14 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
             setQuery(event.target.value)
             setActiveIndex(0)
           }}
-          placeholder="Título ou texto do resumo"
+          placeholder={messages.searchPlaceholder}
           autoComplete="off"
           className="mt-2 w-full rounded-xl border border-line bg-paper-sunk px-3 py-2 text-base text-ink outline-none placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss"
         />
-        <p className="mt-2 text-xs text-muted">Esc fecha</p>
+        <p className="mt-2 text-xs text-muted">{messages.searchHint}</p>
       </form>
       {results.length === 0 ? (
-        <p className="px-4 py-6 text-sm text-muted">Nenhuma seção encontrada.</p>
+        <p className="px-4 py-6 text-sm text-muted">{messages.searchEmpty}</p>
       ) : (
         <ul className="max-h-80 overflow-auto p-2">
           {results.map((result, index) => {
@@ -114,10 +116,10 @@ export function SearchDialog({ onClose }: SearchDialogProps) {
                   ].join(' ')}
                 >
                   <span className="text-sm font-semibold text-ink">
-                    {result.section.number} {result.section.title}
+                    {result.section.number} {result.section.title[locale]}
                   </span>
                   <span className="text-xs text-muted">
-                    Capítulo {result.chapter.number} · {result.chapter.title}
+                    {messages.chapter} {result.chapter.number} · {result.chapter.title[locale]}
                   </span>
                 </button>
               </li>

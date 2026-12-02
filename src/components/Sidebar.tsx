@@ -1,14 +1,17 @@
 import { NavLink } from 'react-router'
 import { chapters, sectionPath } from '../content/index.ts'
+import { useLocale } from '../i18n/useLocale.ts'
 
 export function Sidebar() {
+  const { locale, messages } = useLocale()
+
   return (
     <nav
-      aria-label="Capítulos"
+      aria-label={messages.chapters}
       className="rounded-2xl border border-line bg-paper px-3 py-4 lg:overflow-auto"
     >
       <p className="px-2 text-xs font-semibold tracking-[0.16em] text-muted uppercase">
-        Capítulos
+        {messages.chapters}
       </p>
       <ul className="mt-3 space-y-4">
         {chapters.map((chapter) => (
@@ -16,7 +19,7 @@ export function Sidebar() {
             <p className="flex items-start gap-2 px-2 font-serif text-base text-ink">
               <FolderIcon />
               <span>
-                Capítulo {chapter.number}. {chapter.title}
+                {messages.chapter} {chapter.number}. {chapter.title[locale]}
               </span>
             </p>
             <ul className="mt-2 space-y-1">
@@ -35,7 +38,7 @@ export function Sidebar() {
                     }
                   >
                     <span className="w-8 shrink-0 text-xs tracking-wide">{section.number}</span>
-                    <span className="text-sm">{section.title}</span>
+                    <span className="text-sm">{section.title[locale]}</span>
                   </NavLink>
                 </li>
               ))}

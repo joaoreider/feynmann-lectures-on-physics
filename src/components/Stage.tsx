@@ -1,4 +1,5 @@
 import type { Chapter } from '../content/types.ts'
+import { useLocale } from '../i18n/useLocale.ts'
 
 const gridStyle = {
   backgroundImage: 'radial-gradient(rgb(36 31 26 / 0.16) 1px, transparent 1px)',
@@ -10,6 +11,8 @@ type StageProps = {
 }
 
 export function Stage({ chapter }: StageProps) {
+  const { locale, messages } = useLocale()
+
   if (chapter.visualization) {
     const Visualization = chapter.visualization
     return (
@@ -24,10 +27,10 @@ export function Stage({ chapter }: StageProps) {
       <div aria-hidden="true" className="absolute inset-0" style={gridStyle} />
       <div className="relative max-w-md px-6 text-center">
         <p className="font-serif text-2xl text-balance text-ink sm:text-3xl">
-          A visualização 3D deste capítulo entra aqui
+          {messages.stagePlaceholder}
         </p>
         <p className="mt-3 text-sm text-muted">
-          Capítulo {chapter.number} · {chapter.title}
+          {messages.chapter} {chapter.number} · {chapter.title[locale]}
         </p>
       </div>
     </div>
