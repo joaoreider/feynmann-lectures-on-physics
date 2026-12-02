@@ -1,0 +1,35 @@
+import type { Chapter } from '../content/types.ts'
+
+const gridStyle = {
+  backgroundImage: 'radial-gradient(rgb(36 31 26 / 0.16) 1px, transparent 1px)',
+  backgroundSize: '22px 22px',
+}
+
+type StageProps = {
+  chapter: Chapter
+}
+
+export function Stage({ chapter }: StageProps) {
+  if (chapter.visualization) {
+    const Visualization = chapter.visualization
+    return (
+      <div className="min-h-80 flex-1">
+        <Visualization />
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative flex min-h-80 flex-1 items-center justify-center overflow-hidden rounded-2xl border border-dashed border-line bg-paper-sunk">
+      <div aria-hidden="true" className="absolute inset-0" style={gridStyle} />
+      <div className="relative max-w-md px-6 text-center">
+        <p className="font-serif text-2xl text-balance text-ink sm:text-3xl">
+          A visualização 3D deste capítulo entra aqui
+        </p>
+        <p className="mt-3 text-sm text-muted">
+          Capítulo {chapter.number} · {chapter.title}
+        </p>
+      </div>
+    </div>
+  )
+}

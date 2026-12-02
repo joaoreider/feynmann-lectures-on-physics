@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@import "@fontsource/newsreader/latin-400.css";
+@import "@fontsource/newsreader/latin-ext-400.css";
+@import "@fontsource/newsreader/latin-600.css";
+@import "@fontsource/newsreader/latin-ext-600.css";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/source-sans-3/latin-ext-400.css";
+@import "@fontsource/source-sans-3/latin-600.css";
+@import "@fontsource/source-sans-3/latin-ext-600.css";
+
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: Newsreader, "Iowan Old Style", Palatino, Georgia, serif;
+  --color-canvas: #e6dfd2;
+  --color-paper: #f7f3ea;
+  --color-paper-sunk: #f1ebdf;
+  --color-ink: #241f1a;
+  --color-muted: #6d645a;
+  --color-line: #e0d5c4;
+  --color-moss: #246246;
+  --color-moss-soft: #e3f0e6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
