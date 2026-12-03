@@ -17,7 +17,7 @@ export function Summary({ section }: SummaryProps) {
       </p>
       <div className="mt-5 space-y-4">
         {section.summary[locale].map((paragraph) => (
-          <p key={paragraph} className="font-serif text-lg leading-relaxed text-ink">
+          <p key={paragraph} className="text-justify font-serif text-lg leading-relaxed text-ink">
             {paragraph}
           </p>
         ))}
