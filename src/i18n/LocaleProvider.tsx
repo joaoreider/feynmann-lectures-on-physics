@@ -34,5 +34,5 @@ function readStoredLocale(): Locale {
   } catch {
     // Ignore storage failures and keep the default language.
   }
-  return 'pt'
+  return 'en'
 }
