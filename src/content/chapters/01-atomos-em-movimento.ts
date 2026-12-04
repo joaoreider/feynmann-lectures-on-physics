@@ -1,4 +1,5 @@
 import { HipoteseAtomica } from '../../visualizations/chapter-01/hipotese-atomica.tsx'
+import { TresEstadosAgua } from '../../visualizations/chapter-01/tres-estados-agua.tsx'
 import type { Chapter } from '../types.ts'
 
 /** Resumos originais, para substituir quando o texto de cada seção for revisto. */
@@ -30,6 +31,7 @@ export const atomosEmMovimento: Chapter = {
       number: '1-2',
       slug: '2-materia-feita-de-atomos',
       title: { pt: 'A matéria é feita de átomos', en: 'Matter is made of atoms' },
+      visualization: TresEstadosAgua,
       summary: {
         pt: [
           'Água, ar, ferro e o corpo são arranjos dos mesmos tipos de átomos. O que separa um sólido de um líquido, e um líquido de um gás, é o quanto essas partículas estão presas umas às outras e o quanto se agitam — não uma substância diferente em cada caso.',
