@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Euler, Quaternion, Vector3 } from 'three'
 import type { Group } from 'three'
 import { useLocale } from '../../i18n/useLocale.ts'
+import { MoleculeLegend, SceneLegend } from '../molecule-legend.tsx'
 
 const PAPER_SUNK = '#f1ebdf'
 const O_COLOR = '#2f6f52'
@@ -435,16 +436,28 @@ export function TresEstadosAgua() {
   const { messages } = useLocale()
 
   return (
-    <div className="absolute inset-0 grid grid-cols-3" role="img" aria-label={messages.statesSceneLabel}>
-      <StatePanel label={messages.ice} camera={[0, 2.6, 6.4]}>
-        <IceLattice />
-      </StatePanel>
-      <StatePanel className="border-x border-line" label={messages.liquid} camera={[0, 1.5, 6.6]}>
-        <LiquidWater />
-      </StatePanel>
-      <StatePanel label={messages.vapor} camera={[0, 1.1, 9.2]}>
-        <WaterVapor />
-      </StatePanel>
-    </div>
+    <>
+      <div className="absolute inset-0 grid grid-cols-3" role="img" aria-label={messages.statesSceneLabel}>
+        <StatePanel label={messages.ice} camera={[0, 2.6, 6.4]}>
+          <IceLattice />
+        </StatePanel>
+        <StatePanel className="border-x border-line" label={messages.liquid} camera={[0, 1.5, 6.6]}>
+          <LiquidWater />
+        </StatePanel>
+        <StatePanel label={messages.vapor} camera={[0, 1.1, 9.2]}>
+          <WaterVapor />
+        </StatePanel>
+      </div>
+      <SceneLegend label={messages.legendLabel}>
+        <MoleculeLegend
+          formula={messages.waterFormula}
+          name={messages.waterLegend}
+          parts={[
+            { color: O_COLOR, label: messages.oxygen },
+            { color: H_COLOR, label: messages.hydrogen },
+          ]}
+        />
+      </SceneLegend>
+    </>
   )
 }

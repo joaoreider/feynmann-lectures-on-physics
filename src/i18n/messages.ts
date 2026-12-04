@@ -25,6 +25,8 @@ export type Messages = {
   evaporationSceneLabel: string
   dissolutionSceneLabel: string
   legendLabel: string
+  atomLegend: string
+  atom: string
   waterFormula: string
   waterLegend: string
   oxygen: string
@@ -67,6 +69,8 @@ export const messages: Record<Locale, Messages> = {
     dissolutionSceneLabel:
       'Dissolução: a água arranca íons de sódio e cloro da superfície de um cristal de sal. Um íon livre pode voltar a um sítio vazio. Arraste o fundo para orbitar.',
     legendLabel: 'Legenda',
+    atomLegend: 'Átomos',
+    atom: 'Átomo',
     waterFormula: 'H₂O',
     waterLegend: 'Água',
     oxygen: 'Oxigênio (O)',
@@ -107,6 +111,8 @@ export const messages: Record<Locale, Messages> = {
     dissolutionSceneLabel:
       'Dissolving: water pulls sodium and chlorine ions off the surface of a salt crystal. A free ion can return to an empty site. Drag the background to orbit.',
     legendLabel: 'Legend',
+    atomLegend: 'Atoms',
+    atom: 'Atom',
     waterFormula: 'H₂O',
     waterLegend: 'Water',
     oxygen: 'Oxygen (O)',

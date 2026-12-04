@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { Euler, Quaternion, Vector3 } from 'three'
 import type { Group, Mesh } from 'three'
 import { useLocale } from '../../i18n/useLocale.ts'
+import { MoleculeLegend, SceneLegend } from '../molecule-legend.tsx'
 import { StageCanvas } from '../stage-canvas.tsx'
 
 const O_COLOR = '#2f6f52'
@@ -729,37 +730,6 @@ function Dissolution() {
   )
 }
 
-function MoleculeLegend({
-  formula,
-  name,
-  parts,
-}: {
-  formula: string
-  name: string
-  parts: ReadonlyArray<{ color: string; label: string }>
-}) {
-  return (
-    <div>
-      <p className="text-sm text-ink">
-        <span className="font-semibold">{formula}</span>
-        <span className="text-muted"> {name}</span>
-      </p>
-      <ul className="mt-1.5 flex flex-col gap-1">
-        {parts.map((part) => (
-          <li key={part.label} className="flex items-center gap-2 text-sm text-ink">
-            <span
-              aria-hidden="true"
-              className="size-3 shrink-0 rounded-full border border-ink/20"
-              style={{ backgroundColor: part.color }}
-            />
-            {part.label}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 export function ProcessosAtomicos() {
   const { messages } = useLocale()
   const [scene, setScene] = useState<SceneId>('evaporation')
@@ -776,10 +746,7 @@ export function ProcessosAtomicos() {
       >
         {scene === 'evaporation' ? <Evaporation agitation={agitation} /> : <Dissolution />}
       </StageCanvas>
-      <div
-        className="pointer-events-none absolute top-4 left-4 z-10 max-w-[17rem] rounded-xl border border-line bg-paper/90 px-4 py-3 shadow-sm backdrop-blur-sm"
-        aria-label={messages.legendLabel}
-      >
+      <SceneLegend label={messages.legendLabel}>
         <MoleculeLegend
           formula={messages.waterFormula}
           name={messages.waterLegend}
@@ -800,7 +767,7 @@ export function ProcessosAtomicos() {
             />
           </div>
         ) : null}
-      </div>
+      </SceneLegend>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center p-4">
         <div
           className="pointer-events-auto flex w-[min(100%,22rem)] flex-col gap-3 rounded-xl border border-line bg-paper/90 px-4 py-3 shadow-sm backdrop-blur-sm"

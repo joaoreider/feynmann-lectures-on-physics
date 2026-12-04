@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Plane, Vector3 } from 'three'
 import type { Mesh } from 'three'
 import { useLocale } from '../../i18n/useLocale.ts'
+import { MoleculeLegend, SceneLegend } from '../molecule-legend.tsx'
 import { StageCanvas } from '../stage-canvas.tsx'
 
 const COUNT = 52
@@ -234,6 +235,12 @@ export function HipoteseAtomica() {
       <StageCanvas aria-label={messages.hypothesisSceneLabel} controlsEnabled={!dragging}>
         <AtomCloud agitation={agitation} onDragChange={setDragging} />
       </StageCanvas>
+      <SceneLegend label={messages.legendLabel}>
+        <MoleculeLegend
+          formula={messages.atomLegend}
+          parts={[{ color: ATOM_COLOR, label: messages.atom }]}
+        />
+      </SceneLegend>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center p-4">
         <label
           className="pointer-events-auto flex w-[min(100%,20rem)] flex-col gap-2 rounded-xl border border-line bg-paper/90 px-4 py-3 shadow-sm backdrop-blur-sm"
