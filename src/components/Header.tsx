@@ -1,25 +1,25 @@
 import { locales, type Locale } from '../i18n/messages.ts'
 import { useLocale } from '../i18n/useLocale.ts'
-
-type HeaderProps = {
-  onSearch: () => void
-}
+import { HeaderSearch } from './HeaderSearch.tsx'
 
 const languageName: Record<Locale, 'portuguese' | 'english'> = {
   pt: 'portuguese',
   en: 'english',
 }
 
-export function Header({ onSearch }: HeaderProps) {
+export function Header() {
   const { locale, setLocale, messages } = useLocale()
 
   return (
-    <header className="flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10">
-      <div className="flex min-w-0 items-center gap-3">
+    <header className="relative z-20 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-5 py-4 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(22rem,40rem)_minmax(0,1fr)] lg:px-10">
+      <div className="col-start-1 row-start-1 flex min-w-0 items-center gap-3 justify-self-start">
         <AtomMark />
         <p className="truncate font-serif text-lg text-ink sm:text-xl">{messages.courseTitle}</p>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="col-span-2 col-start-1 row-start-2 min-w-0 md:col-span-1 md:col-start-2 md:row-start-1">
+        <HeaderSearch />
+      </div>
+      <div className="col-start-2 row-start-1 justify-self-end md:col-start-3">
         <div
           role="group"
           aria-label={messages.languageLabel}
@@ -45,14 +45,6 @@ export function Header({ onSearch }: HeaderProps) {
             )
           })}
         </div>
-        <button
-          type="button"
-          onClick={onSearch}
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-sm text-ink shadow-sm hover:bg-paper-sunk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss"
-        >
-          <SearchIcon />
-          {messages.search}
-        </button>
       </div>
     </header>
   )
@@ -60,11 +52,7 @@ export function Header({ onSearch }: HeaderProps) {
 
 function AtomMark() {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 32 32"
-      className="size-9 shrink-0 rounded-xl bg-paper"
-    >
+    <svg aria-hidden="true" viewBox="0 0 32 32" className="size-9 shrink-0 rounded-xl bg-paper">
       <ellipse cx="16" cy="16" rx="11" ry="4.5" fill="none" stroke="#241f1a" strokeWidth="1.4" />
       <ellipse
         cx="16"
@@ -87,15 +75,6 @@ function AtomMark() {
         transform="rotate(120 16 16)"
       />
       <circle cx="16" cy="16" r="2.2" fill="#246246" />
-    </svg>
-  )
-}
-
-function SearchIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4 text-muted">
-      <circle cx="8.5" cy="8.5" r="5.25" fill="none" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M12.5 12.5 17 17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   )
 }

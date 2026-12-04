@@ -16,6 +16,8 @@ export const atomosEmMovimento: Chapter = {
       number: '1-1',
       slug: '1-introducao',
       title: { pt: 'Introdução', en: 'Introduction' },
+      themes: ['atomic-hypothesis', 'motion', 'scientific-method', 'material-qualities'],
+      relatedThemes: ['temperature'],
       visualization: HipoteseAtomica,
       summary: {
         pt: [
@@ -32,6 +34,8 @@ export const atomosEmMovimento: Chapter = {
       number: '1-2',
       slug: '2-materia-feita-de-atomos',
       title: { pt: 'A matéria é feita de átomos', en: 'Matter is made of atoms' },
+      themes: ['atomic-hypothesis', 'water', 'states-of-matter', 'everyday-matter', 'scale'],
+      relatedThemes: ['temperature', 'motion', 'material-qualities'],
       visualization: TresEstadosAgua,
       summary: {
         pt: [
@@ -48,6 +52,8 @@ export const atomosEmMovimento: Chapter = {
       number: '1-3',
       slug: '3-processos-atomicos',
       title: { pt: 'Processos atômicos', en: 'Atomic processes' },
+      themes: ['evaporation', 'dissolution', 'diffusion', 'temperature', 'collisions'],
+      relatedThemes: ['water', 'atomic-hypothesis', 'motion'],
       visualization: ProcessosAtomicos,
       summary: {
         pt: [
@@ -64,6 +70,8 @@ export const atomosEmMovimento: Chapter = {
       number: '1-4',
       slug: '4-reacoes-quimicas',
       title: { pt: 'Reações químicas', en: 'Chemical reactions' },
+      themes: ['chemical-reactions'],
+      relatedThemes: ['dissolution', 'atomic-hypothesis'],
       summary: {
         pt: [
           'Uma reação química rearranja átomos que já estavam lá. Queimar, enferrujar ou dissolver um sal troca os parceiros entre as partículas e, com isso, muda cor, cheiro e resistência, sem criar nem destruir átomos.',

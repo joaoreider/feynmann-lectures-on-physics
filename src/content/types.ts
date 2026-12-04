@@ -9,6 +9,10 @@ export type Section = {
   slug: string
   title: LocalizedText
   summary: LocalizedParagraphs
+  /** Temas centrais. Os ids vêm de src/content/themes.ts. */
+  themes: readonly string[]
+  /** Temas próximos: a busca também os encontra, com menos peso. */
+  relatedThemes?: readonly string[]
   /** Cena 3D da seção. Sem ela, o palco mostra o placeholder. */
   visualization?: ComponentType
 }

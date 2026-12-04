@@ -1,5 +1,6 @@
 import { atomosEmMovimento } from './chapters/01-atomos-em-movimento.ts'
-import type { Chapter, Section } from './types.ts'
+import { assertSectionThemes, searchSections as rankSections, type SectionMatch } from './search.ts'
+import type { Chapter } from './types.ts'
 
 /**
  * Cada capítulo é um arquivo em ./chapters e entra nesta lista.
@@ -7,10 +8,7 @@ import type { Chapter, Section } from './types.ts'
  */
 export const chapters: readonly Chapter[] = [atomosEmMovimento]
 
-export type SectionMatch = {
-  chapter: Chapter
-  section: Section
-}
+export type { SectionMatch }
 
 const openingChapter = chapters[0]
 const openingSection = openingChapter?.sections[0]
@@ -32,32 +30,8 @@ export function findSection(chapterSlug: string, sectionSlug: string) {
   return { chapter, section }
 }
 
+assertSectionThemes(chapters)
+
 export function searchSections(query: string): SectionMatch[] {
-  const needle = normalize(query.trim())
-  const matches: SectionMatch[] = []
-
-  for (const chapter of chapters) {
-    for (const section of chapter.sections) {
-      const haystack = normalize(
-        [
-          section.number,
-          section.title.pt,
-          section.title.en,
-          chapter.title.pt,
-          chapter.title.en,
-          ...section.summary.pt,
-          ...section.summary.en,
-        ].join(' '),
-      )
-      if (needle.length === 0 || haystack.includes(needle)) {
-        matches.push({ chapter, section })
-      }
-    }
-  }
-
-  return matches
-}
-
-function normalize(value: string) {
-  return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+  return rankSections(chapters, query)
 }

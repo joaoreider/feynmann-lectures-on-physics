@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import type { Section } from '../content/types.ts'
 import { useLocale } from '../i18n/useLocale.ts'
 import { Header } from './Header.tsx'
-import { SearchDialog } from './SearchDialog.tsx'
 import { Sidebar } from './Sidebar.tsx'
 import { Stage } from './Stage.tsx'
 import { Summary } from './Summary.tsx'
@@ -12,7 +11,6 @@ type LessonLayoutProps = {
 }
 
 export function LessonLayout({ section }: LessonLayoutProps) {
-  const [searchOpen, setSearchOpen] = useState(false)
   const { locale, messages } = useLocale()
   const title = section.title[locale]
 
@@ -26,7 +24,7 @@ export function LessonLayout({ section }: LessonLayoutProps) {
 
   return (
     <div className="flex min-h-dvh flex-col bg-canvas text-ink lg:h-dvh">
-      <Header onSearch={() => setSearchOpen(true)} />
+      <Header />
       <div className="grid flex-1 gap-4 px-5 pb-5 sm:px-8 sm:pb-8 lg:min-h-0 lg:grid-cols-[272px_minmax(0,1fr)_336px] lg:overflow-hidden lg:px-10 lg:pb-10">
         <Sidebar />
         <main className="flex min-h-[70vh] flex-col rounded-2xl border border-line bg-paper px-5 py-6 sm:px-8 lg:min-h-0 lg:overflow-auto">
@@ -42,7 +40,6 @@ export function LessonLayout({ section }: LessonLayoutProps) {
         </main>
         <Summary section={section} />
       </div>
-      {searchOpen ? <SearchDialog onClose={() => setSearchOpen(false)} /> : null}
     </div>
   )
 }

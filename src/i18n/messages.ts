@@ -35,9 +35,7 @@ export type Messages = {
   saltLegend: string
   sodium: string
   chlorine: string
-  searchTitle: string
   searchPlaceholder: string
-  searchHint: string
   searchEmpty: string
 }
 
@@ -79,10 +77,8 @@ export const messages: Record<Locale, Messages> = {
     saltLegend: 'Sal',
     sodium: 'Sódio (Na⁺)',
     chlorine: 'Cloro (Cl⁻)',
-    searchTitle: 'Buscar nas seções',
-    searchPlaceholder: 'Título ou texto do resumo',
-    searchHint: 'Esc fecha',
-    searchEmpty: 'Nenhuma seção encontrada.',
+    searchPlaceholder: 'Tema ou frase, como água, gelo ou calor',
+    searchEmpty: 'Nenhuma seção trata desse tema.',
   },
   en: {
     courseTitle: 'The Feynman Lectures on Physics',
@@ -121,10 +117,8 @@ export const messages: Record<Locale, Messages> = {
     saltLegend: 'Salt',
     sodium: 'Sodium (Na⁺)',
     chlorine: 'Chlorine (Cl⁻)',
-    searchTitle: 'Search sections',
-    searchPlaceholder: 'Title or summary text',
-    searchHint: 'Esc closes',
-    searchEmpty: 'No sections found.',
+    searchPlaceholder: 'A theme or phrase, such as water, ice, or heat',
+    searchEmpty: 'No section covers this theme.',
   },
 }
 
