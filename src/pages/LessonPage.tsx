@@ -8,5 +8,5 @@ export function LessonPage() {
 
   if (!match) return <Navigate to={homePath} replace />
 
-  return <LessonLayout chapter={match.chapter} section={match.section} />
+  return <LessonLayout section={match.section} />
 }

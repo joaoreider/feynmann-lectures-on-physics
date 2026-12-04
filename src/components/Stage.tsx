@@ -1,4 +1,4 @@
-import type { Chapter } from '../content/types.ts'
+import type { Section } from '../content/types.ts'
 import { useLocale } from '../i18n/useLocale.ts'
 
 const gridStyle = {
@@ -7,16 +7,16 @@ const gridStyle = {
 }
 
 type StageProps = {
-  chapter: Chapter
+  section: Section
 }
 
-export function Stage({ chapter }: StageProps) {
+export function Stage({ section }: StageProps) {
   const { locale, messages } = useLocale()
 
-  if (chapter.visualization) {
-    const Visualization = chapter.visualization
+  if (section.visualization) {
+    const Visualization = section.visualization
     return (
-      <div className="min-h-80 flex-1">
+      <div className="relative min-h-80 flex-1 overflow-hidden rounded-2xl border border-line bg-paper-sunk">
         <Visualization />
       </div>
     )
@@ -30,7 +30,7 @@ export function Stage({ chapter }: StageProps) {
           {messages.stagePlaceholder}
         </p>
         <p className="mt-3 text-sm text-muted">
-          {messages.chapter} {chapter.number} · {chapter.title[locale]}
+          {messages.section} {section.number} · {section.title[locale]}
         </p>
       </div>
     </div>

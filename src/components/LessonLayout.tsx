@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { Chapter, Section } from '../content/types.ts'
+import type { Section } from '../content/types.ts'
 import { useLocale } from '../i18n/useLocale.ts'
 import { Header } from './Header.tsx'
 import { SearchDialog } from './SearchDialog.tsx'
@@ -8,11 +8,10 @@ import { Stage } from './Stage.tsx'
 import { Summary } from './Summary.tsx'
 
 type LessonLayoutProps = {
-  chapter: Chapter
   section: Section
 }
 
-export function LessonLayout({ chapter, section }: LessonLayoutProps) {
+export function LessonLayout({ section }: LessonLayoutProps) {
   const [searchOpen, setSearchOpen] = useState(false)
   const { locale, messages } = useLocale()
   const title = section.title[locale]
@@ -38,7 +37,7 @@ export function LessonLayout({ chapter, section }: LessonLayoutProps) {
             {title}
           </h1>
           <div className="mt-6 flex min-h-80 flex-1">
-            <Stage chapter={chapter} />
+            <Stage section={section} />
           </div>
         </main>
         <Summary section={section} />

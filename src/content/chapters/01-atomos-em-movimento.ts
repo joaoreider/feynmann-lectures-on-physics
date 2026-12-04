@@ -1,3 +1,4 @@
+import { HipoteseAtomica } from '../../visualizations/chapter-01/hipotese-atomica.tsx'
 import type { Chapter } from '../types.ts'
 
 /** Resumos originais, para substituir quando o texto de cada seção for revisto. */
@@ -13,6 +14,7 @@ export const atomosEmMovimento: Chapter = {
       number: '1-1',
       slug: '1-introducao',
       title: { pt: 'Introdução', en: 'Introduction' },
+      visualization: HipoteseAtomica,
       summary: {
         pt: [
           'O capítulo abre o curso com uma ideia só, grande o bastante para carregar o resto: a matéria é feita de átomos que não ficam parados. Em vez de empilhar fatos, a aula pede que essa imagem seja usada de novo sempre que um fenômeno parecer complicado.',

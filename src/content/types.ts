@@ -9,6 +9,8 @@ export type Section = {
   slug: string
   title: LocalizedText
   summary: LocalizedParagraphs
+  /** Cena 3D da seção. Sem ela, o palco mostra o placeholder. */
+  visualization?: ComponentType
 }
 
 export type Chapter = {
@@ -16,6 +18,4 @@ export type Chapter = {
   slug: string
   title: LocalizedText
   sections: readonly Section[]
-  /** Cena 3D do capítulo. Sem ela, o palco mostra o placeholder. */
-  visualization?: ComponentType
 }
