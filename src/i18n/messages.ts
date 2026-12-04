@@ -19,6 +19,20 @@ export type Messages = {
   ice: string
   liquid: string
   vapor: string
+  processesSceneLabel: string
+  evaporation: string
+  dissolution: string
+  evaporationSceneLabel: string
+  dissolutionSceneLabel: string
+  legendLabel: string
+  waterFormula: string
+  waterLegend: string
+  oxygen: string
+  hydrogen: string
+  saltFormula: string
+  saltLegend: string
+  sodium: string
+  chlorine: string
   searchTitle: string
   searchPlaceholder: string
   searchHint: string
@@ -45,6 +59,22 @@ export const messages: Record<Locale, Messages> = {
     ice: 'Gelo',
     liquid: 'Líquido',
     vapor: 'Vapor',
+    processesSceneLabel: 'Processos atômicos',
+    evaporation: 'Evaporação',
+    dissolution: 'Dissolução',
+    evaporationSceneLabel:
+      'Evaporação: uma molécula na superfície escapa quando sobe rápido o bastante e pode voltar a condensar. A agitação muda a taxa de escape, e cada saída deixa o líquido mais lento. Arraste o fundo para orbitar.',
+    dissolutionSceneLabel:
+      'Dissolução: a água arranca íons de sódio e cloro da superfície de um cristal de sal. Um íon livre pode voltar a um sítio vazio. Arraste o fundo para orbitar.',
+    legendLabel: 'Legenda',
+    waterFormula: 'H₂O',
+    waterLegend: 'Água',
+    oxygen: 'Oxigênio (O)',
+    hydrogen: 'Hidrogênio (H)',
+    saltFormula: 'NaCl',
+    saltLegend: 'Sal',
+    sodium: 'Sódio (Na⁺)',
+    chlorine: 'Cloro (Cl⁻)',
     searchTitle: 'Buscar nas seções',
     searchPlaceholder: 'Título ou texto do resumo',
     searchHint: 'Esc fecha',
@@ -69,6 +99,22 @@ export const messages: Record<Locale, Messages> = {
     ice: 'Ice',
     liquid: 'Liquid',
     vapor: 'Vapor',
+    processesSceneLabel: 'Atomic processes',
+    evaporation: 'Evaporation',
+    dissolution: 'Dissolution',
+    evaporationSceneLabel:
+      'Evaporation: a molecule at the surface escapes when it is moving upward fast enough, and it can condense back. Agitation changes the escape rate, and each departure leaves the liquid slower. Drag the background to orbit.',
+    dissolutionSceneLabel:
+      'Dissolving: water pulls sodium and chlorine ions off the surface of a salt crystal. A free ion can return to an empty site. Drag the background to orbit.',
+    legendLabel: 'Legend',
+    waterFormula: 'H₂O',
+    waterLegend: 'Water',
+    oxygen: 'Oxygen (O)',
+    hydrogen: 'Hydrogen (H)',
+    saltFormula: 'NaCl',
+    saltLegend: 'Salt',
+    sodium: 'Sodium (Na⁺)',
+    chlorine: 'Chlorine (Cl⁻)',
     searchTitle: 'Search sections',
     searchPlaceholder: 'Title or summary text',
     searchHint: 'Esc closes',

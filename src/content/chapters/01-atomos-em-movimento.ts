@@ -1,4 +1,5 @@
 import { HipoteseAtomica } from '../../visualizations/chapter-01/hipotese-atomica.tsx'
+import { ProcessosAtomicos } from '../../visualizations/chapter-01/processos-atomicos.tsx'
 import { TresEstadosAgua } from '../../visualizations/chapter-01/tres-estados-agua.tsx'
 import type { Chapter } from '../types.ts'
 
@@ -47,6 +48,7 @@ export const atomosEmMovimento: Chapter = {
       number: '1-3',
       slug: '3-processos-atomicos',
       title: { pt: 'Processos atômicos', en: 'Atomic processes' },
+      visualization: ProcessosAtomicos,
       summary: {
         pt: [
           'Evaporar, dissolver e difundir parecem processos contínuos. De perto, são átomos ganhando ou perdendo a chance de escapar: uma molécula na superfície de um líquido sai quando o choque com as vizinhas entrega energia suficiente, e as que ficam estão, em média, mais lentas.',
